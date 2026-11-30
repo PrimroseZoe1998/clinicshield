@@ -10,38 +10,47 @@ explained provisional Cyber Safety Score and evidence-based findings.
 A ranked Fix First plan groups confirmed actions and separates verification items.
 See [ranking scope and limits](docs/fix-first-plan.md).
 
-## Project status
+## Quick start
 
-The prototype includes 24 draft rules, fictional example assessments,
-CSV/JSON/XLSX uploads, grouped scoring and readable report downloads.
-Saved public feeds and reviewed lifecycle/CVE applicability evidence can be
-loaded offline. Missing coverage and unresolved information remain visible.
+1. Open the [hosted fictional-data demo](https://clinicshield-uggyfds2f9etx6qo2qelpx.streamlit.app/).
+2. Choose **Fictional example** and **Lakeview Family Dental**. Enable
+   **Include documented fictional scenario evidence** and keep the prefilled
+   checklist answers.
+3. Generate the assessment. Review **Results**, including provisional status and
+   coverage gaps, then open **Fix First** and download the tagged PDF.
 
-The guided prototype now includes an interactive checklist, score explanations,
-a findings table, Fix First actions and PDF/CSV/checklist JSON/TXT downloads.
-Checkpoint `e83df4f` has green GitHub checks as reported by the developer.
-The latest full local suite passed 2,558 tests with no exclusions; a later PDF
-page-break adjustment passed the eight relevant PDF/guidance checks again.
-Manual verification covers the documented sample paths.
+The [v1.0-rc tag](https://github.com/PrimroseZoe1998/clinicshield/tree/v1.0-rc)
+marks the Gate 3 candidate. See the [Week 7 launch checklist](docs/status/week-7.md)
+and [ChiEAC handoff kit](docs/service-kit/README.md).
 
-Week 4's prototype scope is accepted within the documented limits. Week 3
-framework-reference gaps remain unresolved. Week 5 packaging and deployment
-verification are still in progress. See the [Week 5 status](docs/status/week-5.md),
-[Week 4 approval](docs/week-4-approval.md) and
-[Week 3 audit](docs/week-3-acceptance-review.md).
+## Architecture
 
-## Hosted prototype
+```mermaid
+flowchart LR
+    A["Streamlit guided checkup"] --> B["Fictional scenarios or validated inventory and checklist"]
+    B --> C["Rule evaluation and coverage"]
+    D["Optional local snapshots of public feeds"] --> C
+    C --> E["Provisional scores and findings"]
+    E --> F["Fix First plan"]
+    E --> G["PDF, CSV, checklist JSON and text downloads"]
+    F --> G
+```
 
-[Open ClinicShield](https://clinicshield-uggyfds2f9etx6qo2qelpx.streamlit.app/)
+The app evaluates inputs in session memory on the paths tested. Public feed
+refreshes run separately. Downloading a report creates a copy on the user's device.
 
-Hosted scenario scores 65/82/80 and the Lakeview PDF were confirmed by the
-developer on November 8. Final hosted checks and the timed first-time-user
-benchmark remain open; see [Week 5 acceptance](docs/week-5-acceptance-review.md).
-Use fictional examples; do not upload patient data.
+## Sample report
+
+The fictional Lakeview PDF starts with an owner summary. The appendix preserves
+the detailed evidence, scoring explanation and source references.
+
+| Owner summary | Detailed appendix |
+| --- | --- |
+| [![First page of the fictional Lakeview report showing the provisional score and Fix First actions](docs/screenshots/lakeview-owner-summary.png)](docs/screenshots/lakeview-owner-summary.png) | [![First appendix page showing scope guidance and a word guide](docs/screenshots/lakeview-appendix.png)](docs/screenshots/lakeview-appendix.png) |
 
 ## Run locally
 
-Use Python 3.13 and install the pinned dependencies in a virtual environment:
+From the repository root, use Python 3.13 in PowerShell:
 
 ```powershell
 python -m venv .venv
@@ -49,20 +58,11 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Start with **Fictional example**, or choose **Upload inventory** for separate
-CSV/JSON inventories or an Excel workbook. Enter checklist answers in the app,
-or load a saved checklist JSON file (legacy files also need follow-up JSON). See the [upload guide](docs/inventory-upload-assessments.md)
-for formats, limits and checks. Example data in `samples/` is fictional;
-uploaded inputs have not been independently verified by ClinicShield.
-
-## Run with Docker
-
-A Dockerfile and container build/smoke workflow are prepared. See the
-[Docker guide](docs/docker.md) for build/run commands, local port mapping and
-verification limits. Docker is unavailable on the development computer; green container CI after
-7210788 was reported by the developer. Hosted verification is still pending.
-See the [hosted v0.9 preparation](docs/deploy-streamlit.md) for Community Cloud
-settings and the existing repository-transfer waiver.
+For Docker build, run and health commands, see the [Docker guide](docs/docker.md).
+The reviewed candidate passed GitHub container CI and a local no-cache build
+and fictional walkthrough on Docker Desktop. Follow the same fictional flow
+for local verification. See the [upload guide](docs/inventory-upload-assessments.md)
+for supported fictional inventory formats and limits.
 
 ## Evidence and refreshes
 
@@ -80,17 +80,22 @@ See [evidence inputs](docs/reviewed-assessment-evidence.md),
 [mapping scope](docs/rule-framework-review.md) and
 [refresh reporting](docs/refresh-failure-reporting.md).
 
-## Safety requirements
+## Demo scope and limitations
 
-- Do not upload patient information.
-- Uploaded data will be processed in memory without being saved.
-- The application will never initiate network scans.
-- Results will not certify HIPAA compliance or replace a formal
-  security risk analysis.
-- The tool does not provide legal advice.
+- Use fictional data only. Keep real inventories, patient data and credentials
+  out of the app.
+- Results are provisional. Missing evidence leaves coverage unassessed, and
+  Fix First prioritizes actions without predicting score or risk improvement.
+- The prototype does not provide security or compliance certification or
+  initiate network scans. Framework mappings remain draft.
+- Hosted retention, logs, temporary files and complete session isolation are
+  unverified. Screen-reader findings apply to the sampled Narrator/Edge path.
 
 ## Credits
 
 Developed for Chicago Education Advocacy Cooperative (ChiEAC).
 
 Lead developer: Primrose Mangwendeza.
+
+See [LICENSE](LICENSE), [SECURITY.md](SECURITY.md) and the
+[rule reference scope](docs/rule-framework-review.md).

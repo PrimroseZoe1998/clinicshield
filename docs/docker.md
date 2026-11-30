@@ -40,9 +40,11 @@ it does not deploy a public service.
 
 ## Optional saved public feeds
 
-Caches are deliberately not baked into the image. If needed, mount a prepared
-cache folder read-only at `/app/data/cache`, and use that path under Advanced
-evidence options. No refresh is run during app startup. Keep source freshness,
+Caches are deliberately excluded from the image. For a fictional demo with
+saved public feeds, mount a prepared cache directory read-only at
+`/app/data/cache` and enable saved feeds under Advanced evidence options.
+The app uses that fixed directory. App startup does not refresh feeds.
+Keep source freshness,
 missing evidence and reviewed-applicability limits visible. Do not mount user
 assessment folders as writable volumes for this prototype.
 
