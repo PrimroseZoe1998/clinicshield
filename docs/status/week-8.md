@@ -34,3 +34,15 @@ and handoff kit. Final handoff remains open pending his confirmation.
 
 The [ClinicShield v1.0 retrospective](../retro.md) documents lessons from
 the pilot, release verification, and handoff.
+
+## December 6 security patch
+
+[ClinicShield v1.0.1](https://github.com/PrimroseZoe1998/clinicshield/releases/tag/v1.0.1)
+was published on December 6, 2026, at commit `763272e`. It updates `filelock`
+from `4.2.1` to `4.3.0` to address the advisories reported by the dependency
+audit. The prototype remains for fictional data only.
+
+Both workflows passed on `763272e`:
+
+- [Tests and security checks](https://github.com/PrimroseZoe1998/clinicshield/actions/runs/47692309823)
+- [Container checks](https://github.com/PrimroseZoe1998/clinicshield/actions/runs/47692309913)
